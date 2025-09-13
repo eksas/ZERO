@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main Dashboard - Solana DeFi Hub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fsolanadef3580back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="img/logo.png" alt="logo" width="5%" height="5%">
+                    <span class="text-xl font-semibold text-primary">ZERO</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="main_dashboard.html" class="text-primary font-medium">Dashboard</a>
+                    <a href="dex_trading.html" class="text-secondary-600 hover:text-primary transition-colors">Trading</a>
+                    <a href="lending_protocol.html" class="text-secondary-600 hover:text-primary transition-colors">Lending</a>
+                    <a href="yield_farming.html" class="text-secondary-600 hover:text-primary transition-colors">Yield Farming</a>
+                    <a href="portfolio_analytics.html" class="text-secondary-600 hover:text-primary transition-colors">Portfolio</a>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-sm text-secondary-600 data-mono">9WzD...AWWM</span>
+                    </div>
+                    <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-secondary-600 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="main_dashboard.html" class="block px-3 py-2 text-primary font-medium">Dashboard</a>
+                <a href="dex_trading.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Trading</a>
+                <a href="lending_protocol.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Lending</a>
+                <a href="yield_farming.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Yield Farming</a>
+                <a href="portfolio_analytics.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-semibold text-text-primary mb-2">Welcome back!</h1>
+            <p class="text-text-secondary">Here's what's happening with your DeFi portfolio today.</p>
+        </div>
+
+        <!-- Portfolio Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Balance -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-text-secondary">Total Balance</h3>
+                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div class="data-large text-text-primary mb-2">$24,567.89</div>
+                <div class="flex items-center">
+                    <span class="text-success text-sm font-medium">+5.67%</span>
+                    <span class="text-text-secondary text-sm ml-2">24h</span>
+                </div>
+            </div>
+
+            <!-- 24h P&L -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-text-secondary">24h P&L</h3>
+                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </div>
+                <div class="data-large text-success mb-2">+$1,234.56</div>
+                <div class="flex items-center">
+                    <span class="text-success text-sm font-medium">+5.29%</span>
+                    <span class="text-text-secondary text-sm ml-2">vs yesterday</span>
+                </div>
+            </div>
+
+            <!-- Active Positions -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-text-secondary">Active Positions</h3>
+                    <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                <div class="data-large text-text-primary mb-2">12</div>
+                <div class="flex items-center">
+                    <span class="text-text-secondary text-sm">8 profitable</span>
+                </div>
+            </div>
+
+            <!-- Health Factor -->
+            <div class="card p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm font-medium text-text-secondary">Health Factor</h3>
+                    <svg class="w-5 h-5 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div class="data-large text-warning mb-2">2.34</div>
+                <div class="flex items-center">
+                    <span class="text-warning text-sm font-medium">Safe</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Left Column - Portfolio & Positions -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Portfolio Performance Chart -->
+                <section class="card p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-text-primary">Portfolio Performance</h2>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 text-sm bg-primary text-white rounded-lg">7D</button>
+                            <button class="px-3 py-1 text-sm text-secondary-600 hover:bg-secondary-100 rounded-lg">30D</button>
+                            <button class="px-3 py-1 text-sm text-secondary-600 hover:bg-secondary-100 rounded-lg">90D</button>
+                            <button class="px-3 py-1 text-sm text-secondary-600 hover:bg-secondary-100 rounded-lg">1Y</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Placeholder -->
+                    <div class="h-64 bg-gradient-to-br from-primary-50 to-accent-50 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <svg class="w-full h-full absolute inset-0" viewBox="0 0 400 200">
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.3"/>
+                                    <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0"/>
+                                </linearGradient>
+                            </defs>
+                            <polyline fill="none" stroke="#3B82F6" stroke-width="2" points="20,150 60,120 100,140 140,100 180,110 220,80 260,90 300,60 340,70 380,40"/>
+                            <polyline fill="url(#chartGradient)" stroke="none" points="20,150 60,120 100,140 140,100 180,110 220,80 260,90 300,60 340,70 380,40 380,180 20,180"/>
+                        </svg>
+                        <div class="absolute top-4 left-4 bg-surface/80 backdrop-blur-sm rounded-lg p-3">
+                            <div class="text-sm text-text-secondary">Current Value</div>
+                            <div class="text-lg font-semibold text-text-primary data-mono">$24,567.89</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Current Positions -->
+                <section class="card p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-semibold text-text-primary">Current Positions</h2>
+                        <button class="btn-secondary text-sm">View All</button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-border">
+                                    <th class="text-left py-3 text-sm font-medium text-text-secondary">Asset</th>
+                                    <th class="text-right py-3 text-sm font-medium text-text-secondary">Balance</th>
+                                    <th class="text-right py-3 text-sm font-medium text-text-secondary">Value</th>
+                                    <th class="text-right py-3 text-sm font-medium text-text-secondary">24h Change</th>
+                                    <th class="text-right py-3 text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border">
+                                <tr>
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=40&auto=format&fit=crop" alt="SOL" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <div class="font-medium text-text-primary">SOL</div>
+                                                <div class="text-sm text-text-secondary">Solana</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-right data-mono">156.78</td>
+                                    <td class="py-4 text-right data-mono">$12,543.20</td>
+                                    <td class="py-4 text-right">
+                                        <span class="text-success font-medium">+3.45%</span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button class="text-primary hover:text-primary-700 text-sm font-medium">Trade</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?q=80&w=40&auto=format&fit=crop" alt="USDC" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <div class="font-medium text-text-primary">USDC</div>
+                                                <div class="text-sm text-text-secondary">USD Coin</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-right data-mono">8,234.56</td>
+                                    <td class="py-4 text-right data-mono">$8,234.56</td>
+                                    <td class="py-4 text-right">
+                                        <span class="text-text-secondary font-medium">0.00%</span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button class="text-primary hover:text-primary-700 text-sm font-medium">Trade</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4">
+                                        <div class="flex items-center">
+                                            <img src="https://images.pixabay.com/photo/2021/12/06/13/48/bitcoin-6850332_1280.jpg?q=80&w=40&auto=format&fit=crop" alt="RAY" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div>
+                                                <div class="font-medium text-text-primary">RAY</div>
+                                                <div class="text-sm text-text-secondary">Raydium</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="py-4 text-right data-mono">1,245.67</td>
+                                    <td class="py-4 text-right data-mono">$3,790.13</td>
+                                    <td class="py-4 text-right">
+                                        <span class="text-error font-medium">-2.18%</span>
+                                    </td>
+                                    <td class="py-4 text-right">
+                                        <button class="text-primary hover:text-primary-700 text-sm font-medium">Trade</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <a href="dex_trading.html" class="card p-6 hover:shadow-md transition-shadow text-center group">
+                        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-200 transition-colors">
+                            <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-text-primary mb-2">Trade</h3>
+                        <p class="text-sm text-text-secondary">Swap tokens on DEX</p>
+                    </a>
+
+                    <a href="lending_protocol.html" class="card p-6 hover:shadow-md transition-shadow text-center group">
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-200 transition-colors">
+                            <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-text-primary mb-2">Lend</h3>
+                        <p class="text-sm text-text-secondary">Earn interest on deposits</p>
+                    </a>
+
+                    <a href="yield_farming.html" class="card p-6 hover:shadow-md transition-shadow text-center group">
+                        <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-warning-200 transition-colors">
+                            <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-text-primary mb-2">Farm</h3>
+                        <p class="text-sm text-text-secondary">Maximize yield rewards</p>
+                    </a>
+
+                    <a href="javascript:void(0)" class="card p-6 hover:shadow-md transition-shadow text-center group">
+                        <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary-200 transition-colors">
+                            <svg class="w-6 h-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-text-primary mb-2">Bridge</h3>
+                        <p class="text-sm text-text-secondary">Cross-chain transfers</p>
+                    </a>
+                </section>
+            </div>
+
+            <!-- Right Column - Market Overview & Alerts -->
+            <div class="space-y-8">
+                <!-- Market Overview -->
+                <section class="card p-6">
+                    <h2 class="text-xl font-semibold text-text-primary mb-6">Market Overview</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=32&auto=format&fit=crop" alt="SOL" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">SOL</div>
+                                    <div class="text-sm text-text-secondary data-mono">$80.12</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-success font-medium">+3.45%</div>
+                                <div class="text-sm text-text-secondary">24h</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?q=80&w=32&auto=format&fit=crop" alt="RAY" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">RAY</div>
+                                    <div class="text-sm text-text-secondary data-mono">$3.04</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-error font-medium">-2.18%</div>
+                                <div class="text-sm text-text-secondary">24h</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <img src="https://images.pixabay.com/photo/2021/12/06/13/48/bitcoin-6850332_1280.jpg?q=80&w=32&auto=format&fit=crop" alt="ORCA" class="w-8 h-8 rounded-full mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-medium text-text-primary">ORCA</div>
+                                    <div class="text-sm text-text-secondary data-mono">$1.87</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-success font-medium">+1.23%</div>
+                                <div class="text-sm text-text-secondary">24h</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Top Yield Opportunities -->
+                <section class="card p-6">
+                    <h2 class="text-xl font-semibold text-text-primary mb-6">Top Yield Opportunities</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-accent-50 border border-accent-100 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="font-medium text-text-primary">SOL-USDC LP</div>
+                                <div class="text-accent font-semibold data-mono">24.5% APY</div>
+                            </div>
+                            <div class="text-sm text-text-secondary">Raydium Liquidity Pool</div>
+                            <div class="mt-2">
+                                <button class="btn-accent text-sm py-2 px-4">Farm Now</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-primary-50 border border-primary-100 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="font-medium text-text-primary">USDC Lending</div>
+                                <div class="text-primary font-semibold data-mono">8.2% APY</div>
+                            </div>
+                            <div class="text-sm text-text-secondary">Solend Protocol</div>
+                            <div class="mt-2">
+                                <button class="btn-primary text-sm py-2 px-4">Lend Now</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-warning-50 border border-warning-100 rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="font-medium text-text-primary">RAY Staking</div>
+                                <div class="text-warning font-semibold data-mono">12.8% APY</div>
+                            </div>
+                            <div class="text-sm text-text-secondary">Raydium Staking</div>
+                            <div class="mt-2">
+                                <button class="text-warning border border-warning hover:bg-warning hover:text-white transition-colors text-sm py-2 px-4 rounded-lg">Stake Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Liquidation Alerts -->
+                <section class="card p-6">
+                    <h2 class="text-xl font-semibold text-text-primary mb-6">Risk Monitoring</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center p-3 bg-success-50 border border-success-100 rounded-lg">
+                            <svg class="w-5 h-5 text-success mr-3" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <div>
+                                <div class="font-medium text-text-primary">All Positions Safe</div>
+                                <div class="text-sm text-text-secondary">Health factor above 2.0</div>
+                            </div>
+                        </div>
+
+                        <div class="p-3 bg-background rounded-lg">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-sm text-text-secondary">Liquidation Price</span>
+                                <span class="font-medium text-text-primary data-mono">$45.67</span>
+                            </div>
+                            <div class="w-full bg-secondary-200 rounded-full h-2">
+                                <div class="bg-success h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                            <div class="text-xs text-text-secondary mt-1">75% buffer remaining</div>
+                        </div>
+
+                        <div class="text-center">
+                            <button class="text-primary hover:text-primary-700 text-sm font-medium">View Risk Details</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Activity -->
+                <section class="card p-6">
+                    <h2 class="text-xl font-semibold text-text-primary mb-6">Recent Activity</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-text-primary">Received SOL</div>
+                                    <div class="text-sm text-text-secondary">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-success data-mono">+12.5 SOL</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-text-primary">Swapped USDC → SOL</div>
+                                    <div class="text-sm text-text-secondary">5 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-text-primary data-mono">1,000 USDC</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-3 bg-background rounded-lg">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center mr-3">
+                                    <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-text-primary">Added to LP</div>
+                                    <div class="text-sm text-text-secondary">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-medium text-text-primary data-mono">SOL-USDC</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <circle cx="16" cy="12" r="3"/>
+                            <path d="M16 17c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <span class="text-xl font-semibold">ZERO</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4">
+                        The most comprehensive DeFi platform on Solana, providing advanced trading tools, yield farming, and portfolio analytics.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="main_dashboard.html" class="text-secondary-300 hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="dex_trading.html" class="text-secondary-300 hover:text-white transition-colors">Trading</a></li>
+                        <li><a href="lending_protocol.html" class="text-secondary-300 hover:text-white transition-colors">Lending</a></li>
+                        <li><a href="yield_farming.html" class="text-secondary-300 hover:text-white transition-colors">Yield Farming</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary-700 mt-8 pt-8 text-center">
+                <p class="text-secondary-400">© 2025 ZERO. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Simulate real-time updates
+        function updatePortfolioData() {
+            // Simulate price changes
+            const priceElements = document.querySelectorAll('.data-mono');
+            priceElements.forEach(element => {
+                if (element.textContent.includes('$')) {
+                    // Add subtle animation to indicate live updates
+                    element.classList.add('animate-pulse');
+                    setTimeout(() => {
+                        element.classList.remove('animate-pulse');
+                    }, 1000);
+                }
+            });
+        }
+
+        // Update data every 30 seconds
+        setInterval(updatePortfolioData, 30000);
+
+        // Chart interaction simulation
+        const chartButtons = document.querySelectorAll('button');
+        chartButtons.forEach(button => {
+            if (['7D', '30D', '90D', '1Y'].includes(button.textContent)) {
+                button.addEventListener('click', () => {
+                    // Remove active class from all chart buttons
+                    chartButtons.forEach(btn => {
+                        if (['7D', '30D', '90D', '1Y'].includes(btn.textContent)) {
+                            btn.className = 'px-3 py-1 text-sm text-secondary-600 hover:bg-secondary-100 rounded-lg';
+                        }
+                    });
+                    // Add active class to clicked button
+                    button.className = 'px-3 py-1 text-sm bg-primary text-white rounded-lg';
+                });
+            }
+        });
+
+        // Portfolio performance animation
+        function animateChart() {
+            const chart = document.querySelector('svg polyline[stroke="#3B82F6"]');
+            if (chart) {
+                chart.style.strokeDasharray = '1000';
+                chart.style.strokeDashoffset = '1000';
+                chart.style.animation = 'drawLine 2s ease-out forwards';
+            }
+        }
+
+        // Add CSS animation for chart drawing
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes drawLine {
+                to {
+                    stroke-dashoffset: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize chart animation on load
+        window.addEventListener('load', () => {
+            setTimeout(animateChart, 500);
+        });
+
+        // Health factor monitoring
+        function checkHealthFactor() {
+            const healthFactor = 2.34;
+            const healthElement = document.querySelector('.data-large.text-warning');
+            
+            if (healthFactor < 1.5) {
+                healthElement.className = 'data-large text-error';
+                // Show alert notification
+                showNotification('Warning: Low health factor detected!', 'error');
+            } else if (healthFactor < 2.0) {
+                healthElement.className = 'data-large text-warning';
+            } else {
+                healthElement.className = 'data-large text-success';
+            }
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${
+                type === 'error' ? 'bg-error text-white' : 
+                type === 'success' ? 'bg-success text-white' : 
+                'bg-primary text-white'
+            }`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Initialize health factor check
+        checkHealthFactor();
+
+        // Simulate WebSocket connection for real-time updates
+        function simulateWebSocketUpdates() {
+            console.log('WebSocket connected - receiving real-time updates');
+            
+            // Simulate periodic updates
+            setInterval(() => {
+                // Update random price changes
+                const changeElements = document.querySelectorAll('.text-success, .text-error');
+                changeElements.forEach(element => {
+                    if (element.textContent.includes('%')) {
+                        // Add pulse animation to show update
+                        element.classList.add('animate-pulse');
+                        setTimeout(() => {
+                            element.classList.remove('animate-pulse');
+                        }, 500);
+                    }
+                });
+            }, 10000);
+        }
+
+        // Initialize WebSocket simulation
+        simulateWebSocketUpdates();
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

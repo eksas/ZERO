@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DEX Trading</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fsolanadef3580back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="img/logo.png" alt="logo" width="5%" height="5%">
+                    <span class="text-xl font-semibold text-primary">ZERO</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="main_dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                    <a href="dex_trading.html" class="text-primary font-medium">Trading</a>
+                    <a href="lending_protocol.html" class="text-secondary-600 hover:text-primary transition-colors">Lending</a>
+                    <a href="yield_farming.html" class="text-secondary-600 hover:text-primary transition-colors">Yield Farming</a>
+                    <a href="portfolio_analytics.html" class="text-secondary-600 hover:text-primary transition-colors">Portfolio</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-sm text-secondary-600 data-mono">9WzD...AWWM</span>
+                    </div>
+                    <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-secondary-600 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="main_dashboard.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Dashboard</a>
+                <a href="dex_trading.html" class="block px-3 py-2 text-primary font-medium">Trading</a>
+                <a href="lending_protocol.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Lending</a>
+                <a href="yield_farming.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Yield Farming</a>
+                <a href="portfolio_analytics.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Portfolio</a>
+                <div class="border-t border-border pt-2 mt-2">
+                    <div class="px-3 py-2">
+                        <div class="flex items-center bg-success-50 px-3 py-2 rounded-lg">
+                            <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                            <span class="text-sm font-medium text-success data-mono">9WzD...AWM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Trading Header -->
+        <section class="bg-surface border-b border-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <h1 class="text-2xl font-semibold text-text-primary">DEX Trading</h1>
+                        <p class="text-text-secondary mt-1">Swap tokens with optimal pricing and low slippage</p>
+                    </div>
+                    <div class="flex items-center space-x-4 mt-4 sm:mt-0">
+                        <!-- Market Status -->
+                        <div class="flex items-center">
+                            <div class="w-2 h-2 bg-success rounded-full mr-2"></div>
+                            <span class="text-sm text-success font-medium">Markets Active</span>
+                        </div>
+                        <!-- Gas Tracker -->
+                        <div class="flex items-center bg-warning-50 px-3 py-1 rounded-lg">
+                            <svg class="w-4 h-4 text-warning mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+                            </svg>
+                            <span class="text-sm font-medium text-warning data-mono">0.00034 SOL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mobile Tab Navigation -->
+        <div class="md:hidden bg-surface border-b border-border">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex space-x-1">
+                    <button id="mobile-tab-swap" class="mobile-tab active flex-1 py-3 px-4 text-center text-sm font-medium border-b-2 border-primary text-primary">
+                        Swap
+                    </button>
+                    <button id="mobile-tab-chart" class="mobile-tab flex-1 py-3 px-4 text-center text-sm font-medium border-b-2 border-transparent text-secondary-600">
+                        Chart
+                    </button>
+                    <button id="mobile-tab-history" class="mobile-tab flex-1 py-3 px-4 text-center text-sm font-medium border-b-2 border-transparent text-secondary-600">
+                        History
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trading Interface -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Trading Panel -->
+                <div id="trading-panel" class="lg:col-span-1">
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-semibold text-text-primary">Swap Tokens</h2>
+                            <button id="settings-btn" class="p-2 hover:bg-secondary-50 rounded-lg transition-colors">
+                                <svg class="w-5 h-5 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- From Token -->
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">From</label>
+                                <div class="relative">
+                                    <div class="flex items-center bg-secondary-50 rounded-lg p-4">
+                                        <button id="from-token-select" class="flex items-center space-x-3 mr-4">
+                                            <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="SOL" class="w-8 h-8 rounded-full" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <div class="text-left">
+                                                <div class="font-medium text-text-primary">SOL</div>
+                                                <div class="text-xs text-text-secondary">Solana</div>
+                                            </div>
+                                            <svg class="w-4 h-4 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                            </svg>
+                                        </button>
+                                        <div class="flex-1">
+                                            <input type="text" id="from-amount" class="w-full bg-transparent text-right text-xl font-medium text-text-primary placeholder-text-secondary focus:outline-none" placeholder="0.0" value="1.0" />
+                                            <div class="text-right text-sm text-text-secondary mt-1">
+                                                Balance: <span class="data-mono">12.4567 SOL</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-xs bg-primary text-white px-2 py-1 rounded">
+                                        MAX
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Swap Direction Button -->
+                            <div class="flex justify-center">
+                                <button id="swap-direction" class="p-3 bg-surface border-2 border-border rounded-full hover:border-primary hover:bg-primary-50 transition-all group">
+                                    <svg class="w-5 h-5 text-secondary-600 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- To Token -->
+                            <div>
+                                <label class="block text-sm font-medium text-text-primary mb-2">To</label>
+                                <div class="flex items-center bg-secondary-50 rounded-lg p-4">
+                                    <button id="to-token-select" class="flex items-center space-x-3 mr-4">
+                                        <img src="https://images.pixabay.com/photo/2021/05/24/09/15/ethereum-6278329_960_720.png?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="USDC" class="w-8 h-8 rounded-full" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <div class="text-left">
+                                            <div class="font-medium text-text-primary">USDC</div>
+                                            <div class="text-xs text-text-secondary">USD Coin</div>
+                                        </div>
+                                        <svg class="w-4 h-4 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </button>
+                                    <div class="flex-1">
+                                        <div class="text-right text-xl font-medium text-text-primary data-mono" id="to-amount">
+                                            142.85
+                                        </div>
+                                        <div class="text-right text-sm text-text-secondary mt-1">
+                                            Balance: <span class="data-mono">0.00 USDC</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Trade Details -->
+                            <div class="bg-secondary-50 rounded-lg p-4 space-y-2">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Rate</span>
+                                    <span class="text-text-primary data-mono">1 SOL = 142.85 USDC</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Price Impact</span>
+                                    <span class="text-success data-mono">0.12%</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Minimum Received</span>
+                                    <span class="text-text-primary data-mono">141.14 USDC</span>
+                                </div>
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-text-secondary">Network Fee</span>
+                                    <span class="text-text-primary data-mono">0.00034 SOL</span>
+                                </div>
+                            </div>
+
+                            <!-- Swap Button -->
+                            <button id="swap-btn" class="btn-primary w-full py-4 text-lg font-medium">
+                                Swap Tokens
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Liquidity Aggregator -->
+                    <div class="card p-6 mt-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4">Best Routes</h3>
+                        <div class="space-y-3">
+                            <!-- Route 1 -->
+                            <div class="flex items-center justify-between p-3 bg-primary-50 border border-primary-100 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-primary rounded-full"></div>
+                                    <div>
+                                        <div class="font-medium text-text-primary">Jupiter</div>
+                                        <div class="text-xs text-text-secondary">Direct Route</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium text-primary data-mono">142.85 USDC</div>
+                                    <div class="text-xs text-success">Best Price</div>
+                                </div>
+                            </div>
+
+                            <!-- Route 2 -->
+                            <div class="flex items-center justify-between p-3 bg-secondary-50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-secondary-400 rounded-full"></div>
+                                    <div>
+                                        <div class="font-medium text-text-primary">Raydium</div>
+                                        <div class="text-xs text-text-secondary">AMM Pool</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium text-text-primary data-mono">142.12 USDC</div>
+                                    <div class="text-xs text-error">-0.51%</div>
+                                </div>
+                            </div>
+
+                            <!-- Route 3 -->
+                            <div class="flex items-center justify-between p-3 bg-secondary-50 rounded-lg">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-2 h-2 bg-secondary-400 rounded-full"></div>
+                                    <div>
+                                        <div class="font-medium text-text-primary">Orca</div>
+                                        <div class="text-xs text-text-secondary">Whirlpool</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-medium text-text-primary data-mono">141.89 USDC</div>
+                                    <div class="text-xs text-error">-0.67%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chart Panel -->
+                <div id="chart-panel" class="lg:col-span-2 hidden lg:block">
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center space-x-4">
+                                <h2 class="text-lg font-semibold text-text-primary">SOL/USDC</h2>
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-2xl font-semibold text-text-primary data-mono">$142.85</span>
+                                    <span class="status-success">+2.34%</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <button class="chart-timeframe active px-3 py-1 text-sm font-medium bg-primary text-white rounded">1H</button>
+                                <button class="chart-timeframe px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-100 rounded">4H</button>
+                                <button class="chart-timeframe px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-100 rounded">1D</button>
+                                <button class="chart-timeframe px-3 py-1 text-sm font-medium text-secondary-600 hover:bg-secondary-100 rounded">1W</button>
+                            </div>
+                        </div>
+
+                        <!-- Chart Container -->
+                        <div class="relative">
+                            <canvas id="price-chart" class="w-full h-80 bg-secondary-50 rounded-lg" aria-label="SOL/USDC Price Chart"></canvas>
+                            <div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-sm rounded-lg p-3 shadow-custom-sm">
+                                <div class="text-xs text-text-secondary mb-1">24h Volume</div>
+                                <div class="font-semibold text-text-primary data-mono">$45.2M</div>
+                            </div>
+                        </div>
+
+                        <!-- Technical Indicators -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                            <div class="text-center">
+                                <div class="text-xs text-text-secondary mb-1">24h High</div>
+                                <div class="font-medium text-text-primary data-mono">$145.67</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-text-secondary mb-1">24h Low</div>
+                                <div class="font-medium text-text-primary data-mono">$138.92</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-text-secondary mb-1">Market Cap</div>
+                                <div class="font-medium text-text-primary data-mono">$67.8B</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-xs text-text-secondary mb-1">Liquidity</div>
+                                <div class="font-medium text-text-primary data-mono">$12.4M</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Book -->
+                    <div class="card p-6 mt-6">
+                        <h3 class="text-lg font-semibold text-text-primary mb-4">Order Book</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <!-- Bids -->
+                            <div>
+                                <div class="text-sm font-medium text-success mb-2">Bids</div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-success data-mono">142.84</span>
+                                        <span class="text-text-secondary data-mono">1.245</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-success data-mono">142.83</span>
+                                        <span class="text-text-secondary data-mono">2.156</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-success data-mono">142.82</span>
+                                        <span class="text-text-secondary data-mono">0.892</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-success data-mono">142.81</span>
+                                        <span class="text-text-secondary data-mono">3.467</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Asks -->
+                            <div>
+                                <div class="text-sm font-medium text-error mb-2">Asks</div>
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-error data-mono">142.86</span>
+                                        <span class="text-text-secondary data-mono">0.756</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-error data-mono">142.87</span>
+                                        <span class="text-text-secondary data-mono">1.923</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-error data-mono">142.88</span>
+                                        <span class="text-text-secondary data-mono">2.134</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-error data-mono">142.89</span>
+                                        <span class="text-text-secondary data-mono">1.567</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Chart Panel -->
+                <div id="mobile-chart-panel" class="lg:hidden hidden">
+                    <div class="card p-4">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <h2 class="text-lg font-semibold text-text-primary">SOL/USDC</h2>
+                                <div class="flex items-center space-x-2 mt-1">
+                                    <span class="text-xl font-semibold text-text-primary data-mono">$142.85</span>
+                                    <span class="status-success text-sm">+2.34%</span>
+                                </div>
+                            </div>
+                            <div class="flex space-x-1">
+                                <button class="chart-timeframe active px-2 py-1 text-xs font-medium bg-primary text-white rounded">1H</button>
+                                <button class="chart-timeframe px-2 py-1 text-xs font-medium text-secondary-600 hover:bg-secondary-100 rounded">4H</button>
+                                <button class="chart-timeframe px-2 py-1 text-xs font-medium text-secondary-600 hover:bg-secondary-100 rounded">1D</button>
+                            </div>
+                        </div>
+                        <canvas id="mobile-price-chart" class="w-full h-64 bg-secondary-50 rounded-lg" aria-label="SOL/USDC Price Chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Transaction History Panel -->
+                <div id="history-panel" class="lg:col-span-3 hidden lg:block">
+                    <div class="card p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-lg font-semibold text-text-primary">Recent Transactions</h2>
+                            <button class="text-sm text-primary hover:underline">View All</button>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b border-border">
+                                        <th class="text-left py-3 text-sm font-medium text-text-secondary">Time</th>
+                                        <th class="text-left py-3 text-sm font-medium text-text-secondary">Type</th>
+                                        <th class="text-left py-3 text-sm font-medium text-text-secondary">From</th>
+                                        <th class="text-left py-3 text-sm font-medium text-text-secondary">To</th>
+                                        <th class="text-left py-3 text-sm font-medium text-text-secondary">Status</th>
+                                        <th class="text-right py-3 text-sm font-medium text-text-secondary">Tx Hash</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-border">
+                                    <tr>
+                                        <td class="py-4 text-sm text-text-secondary">2 min ago</td>
+                                        <td class="py-4">
+                                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary">
+                                                Swap
+                                            </span>
+                                        </td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">2.5 SOL</td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">357.12 USDC</td>
+                                        <td class="py-4">
+                                            <span class="status-success">Confirmed</span>
+                                        </td>
+                                        <td class="py-4 text-right">
+                                            <a href="javascript:void(0)" class="text-sm text-primary hover:underline data-mono">
+                                                5Eykt4...xQs8
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 text-sm text-text-secondary">15 min ago</td>
+                                        <td class="py-4">
+                                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-accent-50 text-accent">
+                                                Swap
+                                            </span>
+                                        </td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">500 USDC</td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">3.49 SOL</td>
+                                        <td class="py-4">
+                                            <span class="status-success">Confirmed</span>
+                                        </td>
+                                        <td class="py-4 text-right">
+                                            <a href="javascript:void(0)" class="text-sm text-primary hover:underline data-mono">
+                                                2Fvxt9...mKp3
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-4 text-sm text-text-secondary">1 hour ago</td>
+                                        <td class="py-4">
+                                            <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-warning-50 text-warning">
+                                                Swap
+                                            </span>
+                                        </td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">1.0 SOL</td>
+                                        <td class="py-4 text-sm text-text-primary data-mono">141.23 USDC</td>
+                                        <td class="py-4">
+                                            <span class="status-warning">Pending</span>
+                                        </td>
+                                        <td class="py-4 text-right">
+                                            <a href="javascript:void(0)" class="text-sm text-primary hover:underline data-mono">
+                                                8Hqrt2...nLm9
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile History Panel -->
+                <div id="mobile-history-panel" class="lg:hidden hidden">
+                    <div class="space-y-4">
+                        <div class="card p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary">
+                                    Swap
+                                </span>
+                                <span class="text-xs text-text-secondary">2 min ago</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="text-sm font-medium text-text-primary data-mono">2.5 SOL → 357.12 USDC</div>
+                                    <div class="text-xs text-text-secondary mt-1">5Eykt4...xQs8</div>
+                                </div>
+                                <span class="status-success">Confirmed</span>
+                            </div>
+                        </div>
+
+                        <div class="card p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-accent-50 text-accent">
+                                    Swap
+                                </span>
+                                <span class="text-xs text-text-secondary">15 min ago</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="text-sm font-medium text-text-primary data-mono">500 USDC → 3.49 SOL</div>
+                                    <div class="text-xs text-text-secondary mt-1">2Fvxt9...mKp3</div>
+                                </div>
+                                <span class="status-success">Confirmed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-2xl shadow-custom-lg max-w-md w-full p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-semibold text-text-primary">Trading Settings</h3>
+                    <button id="close-settings" class="text-secondary-600 hover:text-text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Slippage Tolerance -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-3">Slippage Tolerance</label>
+                        <div class="flex space-x-2">
+                            <button class="slippage-btn px-3 py-2 text-sm border border-border rounded-lg hover:border-primary">0.1%</button>
+                            <button class="slippage-btn active px-3 py-2 text-sm bg-primary text-white border border-primary rounded-lg">0.5%</button>
+                            <button class="slippage-btn px-3 py-2 text-sm border border-border rounded-lg hover:border-primary">1.0%</button>
+                            <input type="text" class="flex-1 px-3 py-2 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary" placeholder="Custom" />
+                        </div>
+                    </div>
+
+                    <!-- Transaction Deadline -->
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-3">Transaction Deadline</label>
+                        <div class="flex items-center space-x-2">
+                            <input type="number" value="20" class="flex-1 px-3 py-2 text-sm border border-border rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary" />
+                            <span class="text-sm text-text-secondary">minutes</span>
+                        </div>
+                    </div>
+
+                    <!-- MEV Protection -->
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-medium text-text-primary">MEV Protection</div>
+                                <div class="text-xs text-text-secondary">Protect against front-running</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked />
+                                <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Auto Router -->
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-medium text-text-primary">Auto Router</div>
+                                <div class="text-xs text-text-secondary">Find best price across DEXs</div>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" class="sr-only peer" checked />
+                                <div class="w-11 h-6 bg-secondary-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3 mt-8">
+                    <button id="reset-settings" class="btn-secondary flex-1">Reset</button>
+                    <button id="save-settings" class="btn-primary flex-1">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swap Confirmation Modal -->
+    <div id="swap-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-surface rounded-2xl shadow-custom-lg max-w-md w-full p-6">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-text-primary">Confirm Swap</h3>
+                    <p class="text-text-secondary mt-1">Review your transaction details</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-secondary-50 rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm text-text-secondary">You Pay</span>
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="SOL" class="w-5 h-5 rounded-full" />
+                                <span class="font-medium text-text-primary data-mono">1.0 SOL</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-text-secondary">You Receive</span>
+                            <div class="flex items-center space-x-2">
+                                <img src="https://images.pixabay.com/photo/2021/05/24/09/15/ethereum-6278329_960_720.png?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="USDC" class="w-5 h-5 rounded-full" />
+                                <span class="font-medium text-text-primary data-mono">142.85 USDC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-text-secondary">Rate</span>
+                            <span class="text-text-primary data-mono">1 SOL = 142.85 USDC</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-text-secondary">Price Impact</span>
+                            <span class="text-success data-mono">0.12%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-text-secondary">Network Fee</span>
+                            <span class="text-text-primary data-mono">0.00034 SOL</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-text-secondary">Minimum Received</span>
+                            <span class="text-text-primary data-mono">141.14 USDC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex space-x-3 mt-8">
+                    <button id="cancel-swap" class="btn-secondary flex-1">Cancel</button>
+                    <button id="confirm-swap" class="btn-primary flex-1">Confirm Swap</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <circle cx="16" cy="12" r="3"/>
+                            <path d="M16 17c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <span class="text-xl font-semibold">ZERO</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4">
+                        The most comprehensive DeFi platform on Solana, providing advanced trading tools, yield farming, and portfolio analytics.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="main_dashboard.html" class="text-secondary-300 hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="dex_trading.html" class="text-secondary-300 hover:text-white transition-colors">Trading</a></li>
+                        <li><a href="lending_protocol.html" class="text-secondary-300 hover:text-white transition-colors">Lending</a></li>
+                        <li><a href="yield_farming.html" class="text-secondary-300 hover:text-white transition-colors">Yield Farming</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary-700 mt-8 pt-8 text-center">
+                <p class="text-secondary-400">© 2025 ZERO. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Mobile tab navigation
+        const mobileTabSwap = document.getElementById('mobile-tab-swap');
+        const mobileTabChart = document.getElementById('mobile-tab-chart');
+        const mobileTabHistory = document.getElementById('mobile-tab-history');
+        
+        const tradingPanel = document.getElementById('trading-panel');
+        const chartPanel = document.getElementById('chart-panel');
+        const historyPanel = document.getElementById('history-panel');
+        const mobileChartPanel = document.getElementById('mobile-chart-panel');
+        const mobileHistoryPanel = document.getElementById('mobile-history-panel');
+
+        function switchMobileTab(activeTab) {
+            // Reset all tabs
+            document.querySelectorAll('.mobile-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-primary', 'text-primary');
+                tab.classList.add('border-transparent', 'text-secondary-600');
+            });
+
+            // Hide all panels
+            tradingPanel.classList.add('hidden');
+            mobileChartPanel.classList.add('hidden');
+            mobileHistoryPanel.classList.add('hidden');
+
+            // Activate selected tab
+            activeTab.classList.add('active', 'border-primary', 'text-primary');
+            activeTab.classList.remove('border-transparent', 'text-secondary-600');
+
+            // Show corresponding panel
+            if (activeTab === mobileTabSwap) {
+                tradingPanel.classList.remove('hidden');
+            } else if (activeTab === mobileTabChart) {
+                mobileChartPanel.classList.remove('hidden');
+                initializeMobileChart();
+            } else if (activeTab === mobileTabHistory) {
+                mobileHistoryPanel.classList.remove('hidden');
+            }
+        }
+
+        mobileTabSwap.addEventListener('click', () => switchMobileTab(mobileTabSwap));
+        mobileTabChart.addEventListener('click', () => switchMobileTab(mobileTabChart));
+        mobileTabHistory.addEventListener('click', () => switchMobileTab(mobileTabHistory));
+
+        // Swap direction toggle
+        const swapDirectionBtn = document.getElementById('swap-direction');
+        const fromTokenSelect = document.getElementById('from-token-select');
+        const toTokenSelect = document.getElementById('to-token-select');
+        const fromAmountInput = document.getElementById('from-amount');
+        const toAmountDisplay = document.getElementById('to-amount');
+
+        swapDirectionBtn.addEventListener('click', () => {
+            // Animate button rotation
+            swapDirectionBtn.style.transform = 'rotate(180deg)';
+            setTimeout(() => {
+                swapDirectionBtn.style.transform = 'rotate(0deg)';
+            }, 200);
+
+            // Swap token positions (simplified)
+            const fromToken = fromTokenSelect.querySelector('img').src;
+            const fromSymbol = fromTokenSelect.querySelector('.font-medium').textContent;
+            const fromName = fromTokenSelect.querySelector('.text-xs').textContent;
+            
+            const toToken = toTokenSelect.querySelector('img').src;
+            const toSymbol = toTokenSelect.querySelector('.font-medium').textContent;
+            const toName = toTokenSelect.querySelector('.text-xs').textContent;
+
+            // Update from token
+            fromTokenSelect.querySelector('img').src = toToken;
+            fromTokenSelect.querySelector('.font-medium').textContent = toSymbol;
+            fromTokenSelect.querySelector('.text-xs').textContent = toName;
+
+            // Update to token
+            toTokenSelect.querySelector('img').src = fromToken;
+            toTokenSelect.querySelector('.font-medium').textContent = fromSymbol;
+            toTokenSelect.querySelector('.text-xs').textContent = toName;
+
+            // Recalculate amounts
+            calculateSwapAmount();
+        });
+
+        // Amount calculation
+        function calculateSwapAmount() {
+            const fromAmount = parseFloat(fromAmountInput.value) || 0;
+            const rate = 142.85; // Mock rate
+            const toAmount = fromAmount * rate;
+            toAmountDisplay.textContent = toAmount.toFixed(2);
+        }
+
+        fromAmountInput.addEventListener('input', calculateSwapAmount);
+
+        // Chart initialization
+        function initializeChart(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth * 2;
+            const height = canvas.height = canvas.offsetHeight * 2;
+            
+            ctx.scale(2, 2);
+            ctx.clearRect(0, 0, width/2, height/2);
+
+            // Generate mock price data
+            const dataPoints = 50;
+            const prices = [];
+            let currentPrice = 142.85;
+            
+            for (let i = 0; i < dataPoints; i++) {
+                currentPrice += (Math.random() - 0.5) * 2;
+                prices.push(Math.max(138, Math.min(146, currentPrice)));
+            }
+
+            // Draw price line
+            ctx.strokeStyle = '#1E40AF';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+
+            const stepX = (width/2) / (dataPoints - 1);
+            const minPrice = Math.min(...prices);
+            const maxPrice = Math.max(...prices);
+            const priceRange = maxPrice - minPrice;
+
+            prices.forEach((price, index) => {
+                const x = index * stepX;
+                const y = (height/2 - 40) - ((price - minPrice) / priceRange) * (height/2 - 80);
+                
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+
+            ctx.stroke();
+
+            // Add gradient fill
+            ctx.globalAlpha = 0.1;
+            ctx.fillStyle = '#1E40AF';
+            ctx.lineTo(width/2, height/2 - 40);
+            ctx.lineTo(0, height/2 - 40);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function initializeMobileChart() {
+            setTimeout(() => initializeChart('mobile-price-chart'), 100);
+        }
+
+        // Initialize desktop chart
+        setTimeout(() => initializeChart('price-chart'), 100);
+
+        // Chart timeframe buttons
+        document.querySelectorAll('.chart-timeframe').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.chart-timeframe').forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white');
+                    b.classList.add('text-secondary-600', 'hover:bg-secondary-100');
+                });
+                btn.classList.add('active', 'bg-primary', 'text-white');
+                btn.classList.remove('text-secondary-600', 'hover:bg-secondary-100');
+                
+                // Reinitialize chart with new timeframe data
+                initializeChart('price-chart');
+                initializeChart('mobile-price-chart');
+            });
+        });
+
+        // Settings modal
+        const settingsBtn = document.getElementById('settings-btn');
+        const settingsModal = document.getElementById('settings-modal');
+        const closeSettings = document.getElementById('close-settings');
+
+        settingsBtn.addEventListener('click', () => {
+            settingsModal.classList.remove('hidden');
+        });
+
+        closeSettings.addEventListener('click', () => {
+            settingsModal.classList.add('hidden');
+        });
+
+        // Slippage buttons
+        document.querySelectorAll('.slippage-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.slippage-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white', 'border-primary');
+                    b.classList.add('border-border');
+                });
+                btn.classList.add('active', 'bg-primary', 'text-white', 'border-primary');
+                btn.classList.remove('border-border');
+            });
+        });
+
+        // Swap modal
+        const swapBtn = document.getElementById('swap-btn');
+        const swapModal = document.getElementById('swap-modal');
+        const cancelSwap = document.getElementById('cancel-swap');
+        const confirmSwap = document.getElementById('confirm-swap');
+
+        swapBtn.addEventListener('click', () => {
+            swapModal.classList.remove('hidden');
+        });
+
+        cancelSwap.addEventListener('click', () => {
+            swapModal.classList.add('hidden');
+        });
+
+        confirmSwap.addEventListener('click', () => {
+            swapModal.classList.add('hidden');
+            
+            // Simulate transaction
+            swapBtn.textContent = 'Processing...';
+            swapBtn.disabled = true;
+            
+            setTimeout(() => {
+                swapBtn.textContent = 'Swap Tokens';
+                swapBtn.disabled = false;
+                alert('Swap completed successfully!');
+            }, 3000);
+        });
+
+        // Close modals on outside click
+        [settingsModal, swapModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                }
+            });
+        });
+
+        // Real-time price updates simulation
+        function updatePrices() {
+            const currentPrice = parseFloat(document.querySelector('.data-large')?.textContent.replace('$', '') || '142.85');
+            const change = (Math.random() - 0.5) * 0.5;
+            const newPrice = Math.max(138, Math.min(146, currentPrice + change));
+            
+            // Update price displays
+            document.querySelectorAll('.data-large').forEach(el => {
+                if (el.textContent.includes('$')) {
+                    el.textContent = `$${newPrice.toFixed(2)}`;
+                }
+            });
+
+            // Update rate in swap interface
+            const rateElements = document.querySelectorAll('.data-mono');
+            rateElements.forEach(el => {
+                if (el.textContent.includes('1 SOL =')) {
+                    el.textContent = `1 SOL = ${newPrice.toFixed(2)} USDC`;
+                }
+            });
+
+            // Recalculate swap amount
+            calculateSwapAmount();
+        }
+
+        // Update prices every 5 seconds
+        setInterval(updatePrices, 5000);
+
+        // Initialize
+        calculateSwapAmount();
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

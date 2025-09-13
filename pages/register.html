@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Solana DeFi Hub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fsolanadef3580back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                        <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                        <circle cx="16" cy="12" r="3"/>
+                        <path d="M16 17c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    <span class="text-xl font-semibold text-primary">Solana DeFi Hub</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="main_dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                    <a href="dex_trading.html" class="text-secondary-600 hover:text-primary transition-colors">Trading</a>
+                    <a href="lending_protocol.html" class="text-secondary-600 hover:text-primary transition-colors">Lending</a>
+                    <a href="yield_farming.html" class="text-secondary-600 hover:text-primary transition-colors">Yield Farming</a>
+                    <a href="portfolio_analytics.html" class="text-secondary-600 hover:text-primary transition-colors">Portfolio</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-secondary-600 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="main_dashboard.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Dashboard</a>
+                <a href="dex_trading.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Trading</a>
+                <a href="lending_protocol.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Lending</a>
+                <a href="yield_farming.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Yield Farming</a>
+                <a href="portfolio_analytics.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Hero Section with Background -->
+        <section class="relative bg-gradient-to-br from-primary-50 via-accent-50 to-secondary-50 py-12 lg:py-20">
+            <div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <!-- Registration Form -->
+                    <div class="bg-surface rounded-2xl shadow-custom-lg p-8 lg:p-10">
+                        <div class="text-center mb-8">
+                            <h1 class="text-3xl lg:text-4xl font-semibold text-text-primary mb-4">
+                                Join Solana DeFi Hub
+                            </h1>
+                            <p class="text-text-secondary text-lg">
+                                Create your account and start your DeFi journey
+                            </p>
+                        </div>
+
+                        <!-- Registration Form -->
+                        <form id="registration-form" class="space-y-6">
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-text-primary mb-2">
+                                    Email Address
+                                </label>
+                                <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email address" required />
+                                <div id="email-validation" class="mt-1 text-sm hidden">
+                                    <span class="text-error">Please enter a valid email address</span>
+                                </div>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div>
+                                <label for="password" class="block text-sm font-medium text-text-primary mb-2">
+                                    Password
+                                </label>
+                                <div class="relative">
+                                    <input type="password" id="password" name="password" class="input-field pr-12" placeholder="Create a strong password" required />
+                                    <button type="button" id="toggle-password" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-secondary-400 hover:text-secondary-600">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <!-- Password Strength Meter -->
+                                <div class="mt-2">
+                                    <div class="flex space-x-1">
+                                        <div id="strength-1" class="h-1 w-1/4 bg-secondary-200 rounded-full transition-colors"></div>
+                                        <div id="strength-2" class="h-1 w-1/4 bg-secondary-200 rounded-full transition-colors"></div>
+                                        <div id="strength-3" class="h-1 w-1/4 bg-secondary-200 rounded-full transition-colors"></div>
+                                        <div id="strength-4" class="h-1 w-1/4 bg-secondary-200 rounded-full transition-colors"></div>
+                                    </div>
+                                    <p id="strength-text" class="text-xs text-secondary-500 mt-1">Password strength</p>
+                                </div>
+                            </div>
+
+                            <!-- Confirm Password Field -->
+                            <div>
+                                <label for="confirm-password" class="block text-sm font-medium text-text-primary mb-2">
+                                    Confirm Password
+                                </label>
+                                <input type="password" id="confirm-password" name="confirm-password" class="input-field" placeholder="Confirm your password" required />
+                                <div id="password-match" class="mt-1 text-sm hidden">
+                                    <span class="text-error">Passwords do not match</span>
+                                </div>
+                            </div>
+
+                            <!-- Referral Code (Optional) -->
+                            <div>
+                                <label for="referral-code" class="block text-sm font-medium text-text-primary mb-2">
+                                    Referral Code <span class="text-secondary-400">(Optional)</span>
+                                </label>
+                                <input type="text" id="referral-code" name="referral-code" class="input-field" placeholder="Enter referral code" />
+                            </div>
+
+                            <!-- Wallet Connection Section -->
+                            <div class="border-t border-border pt-6">
+                                <h3 class="text-lg font-medium text-text-primary mb-4">Connect Your Wallet</h3>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <!-- MetaMask -->
+                                    <button type="button" id="connect-metamask" class="wallet-btn flex items-center justify-center p-4 border-2 border-border rounded-lg hover:border-primary hover:bg-primary-50 transition-all group">
+                                        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=100&auto=format&fit=crop" alt="MetaMask" class="w-8 h-8 mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <span class="text-sm font-medium group-hover:text-primary">MetaMask</span>
+                                    </button>
+
+                                    <!-- Phantom -->
+                                    <button type="button" id="connect-phantom" class="wallet-btn flex items-center justify-center p-4 border-2 border-border rounded-lg hover:border-primary hover:bg-primary-50 transition-all group">
+                                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=100&auto=format&fit=crop" alt="Phantom" class="w-8 h-8 mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <span class="text-sm font-medium group-hover:text-primary">Phantom</span>
+                                    </button>
+
+                                    <!-- Solflare -->
+                                    <button type="button" id="connect-solflare" class="wallet-btn flex items-center justify-center p-4 border-2 border-border rounded-lg hover:border-primary hover:bg-primary-50 transition-all group">
+                                        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=100&auto=format&fit=crop" alt="Solflare" class="w-8 h-8 mr-3" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <span class="text-sm font-medium group-hover:text-primary">Solflare</span>
+                                    </button>
+                                </div>
+
+                                <!-- Wallet Connection Status -->
+                                <div id="wallet-status" class="mt-4 hidden">
+                                    <div class="flex items-center p-3 bg-success-50 border border-success-100 rounded-lg">
+                                        <svg class="w-5 h-5 text-success mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        <span class="text-success text-sm font-medium" id="wallet-address">Wallet Connected</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Terms and Risk Disclosure -->
+                            <div class="space-y-4">
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="terms-checkbox" name="terms" class="mt-1 h-4 w-4 text-primary border-border rounded focus:ring-primary-500" required />
+                                    <label for="terms-checkbox" class="ml-3 text-sm text-text-secondary">
+                                        I agree to the <a href="javascript:void(0)" class="text-primary hover:underline">Terms of Service</a> 
+                                        and <a href="javascript:void(0)" class="text-primary hover:underline">Privacy Policy</a>
+                                    </label>
+                                </div>
+
+                                <div class="flex items-start">
+                                    <input type="checkbox" id="risk-checkbox" name="risk" class="mt-1 h-4 w-4 text-primary border-border rounded focus:ring-primary-500" required />
+                                    <label for="risk-checkbox" class="ml-3 text-sm text-text-secondary">
+                                        I acknowledge the risks associated with DeFi activities and understand that I may lose my investment
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" id="register-btn" class="btn-primary w-full py-4 text-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                Create Account
+                            </button>
+                        </form>
+
+                        <!-- Login Link -->
+                        <div class="text-center mt-6">
+                            <p class="text-text-secondary">
+                                Already have an account? 
+                                <a href="main_dashboard.html" class="text-primary hover:underline font-medium">Sign In</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Platform Benefits -->
+                    <div class="lg:pl-8">
+                        <div class="mb-8">
+                            <h2 class="text-2xl lg:text-3xl font-semibold text-text-primary mb-4">
+                                Why Choose Solana DeFi Hub?
+                            </h2>
+                            <p class="text-text-secondary text-lg">
+                                Access the most comprehensive DeFi platform on Solana with advanced tools and analytics.
+                            </p>
+                        </div>
+
+                        <!-- Benefits List -->
+                        <div class="space-y-6">
+                            <!-- Advanced Trading Tools -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-text-primary mb-2">Advanced Trading Tools</h3>
+                                    <p class="text-text-secondary">
+                                        Access professional-grade DEX trading with advanced order types, price charts, and market analysis tools.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Yield Farming -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-text-primary mb-2">Yield Farming Opportunities</h3>
+                                    <p class="text-text-secondary">
+                                        Maximize your returns with automated yield farming strategies and liquidity mining rewards.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Portfolio Analytics -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-secondary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-text-primary mb-2">Portfolio Analytics</h3>
+                                    <p class="text-text-secondary">
+                                        Track your DeFi investments with comprehensive analytics, P&L tracking, and risk management tools.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Security Features -->
+                            <div class="flex items-start">
+                                <div class="flex-shrink-0 w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center mr-4">
+                                    <svg class="w-6 h-6 text-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-medium text-text-primary mb-2">Enterprise Security</h3>
+                                    <p class="text-text-secondary">
+                                        Multi-signature wallet support, smart contract audits, and insurance protocol integration for maximum security.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="mt-12 grid grid-cols-2 gap-6">
+                            <div class="text-center">
+                                <div class="text-3xl font-semibold text-primary data-mono">$2.4B+</div>
+                                <div class="text-text-secondary text-sm mt-1">Total Value Locked</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-3xl font-semibold text-accent data-mono">150K+</div>
+                                <div class="text-text-secondary text-sm mt-1">Active Users</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <circle cx="16" cy="12" r="3"/>
+                            <path d="M16 17c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <span class="text-xl font-semibold">Solana DeFi Hub</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4">
+                        The most comprehensive DeFi platform on Solana, providing advanced trading tools, yield farming, and portfolio analytics.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="main_dashboard.html" class="text-secondary-300 hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="dex_trading.html" class="text-secondary-300 hover:text-white transition-colors">Trading</a></li>
+                        <li><a href="lending_protocol.html" class="text-secondary-300 hover:text-white transition-colors">Lending</a></li>
+                        <li><a href="yield_farming.html" class="text-secondary-300 hover:text-white transition-colors">Yield Farming</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary-700 mt-8 pt-8 text-center">
+                <p class="text-secondary-400">© 2025 Solana DeFi Hub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Form validation
+        const form = document.getElementById('registration-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const termsCheckbox = document.getElementById('terms-checkbox');
+        const riskCheckbox = document.getElementById('risk-checkbox');
+        const registerBtn = document.getElementById('register-btn');
+
+        // Password visibility toggle
+        const togglePassword = document.getElementById('toggle-password');
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+        });
+
+        // Password strength checker
+        function checkPasswordStrength(password) {
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[0-9]/.test(password)) strength++;
+            if (/[^A-Za-z0-9]/.test(password)) strength++;
+            return Math.min(strength, 4);
+        }
+
+        passwordInput.addEventListener('input', () => {
+            const strength = checkPasswordStrength(passwordInput.value);
+            const strengthBars = ['strength-1', 'strength-2', 'strength-3', 'strength-4'];
+            const strengthText = document.getElementById('strength-text');
+            
+            strengthBars.forEach((id, index) => {
+                const bar = document.getElementById(id);
+                if (index < strength) {
+                    if (strength <= 2) bar.className = 'h-1 w-1/4 bg-error rounded-full transition-colors';
+                    else if (strength === 3) bar.className = 'h-1 w-1/4 bg-warning rounded-full transition-colors';
+                    else bar.className = 'h-1 w-1/4 bg-success rounded-full transition-colors';
+                } else {
+                    bar.className = 'h-1 w-1/4 bg-secondary-200 rounded-full transition-colors';
+                }
+            });
+
+            const strengthLabels = ['Weak', 'Fair', 'Good', 'Strong'];
+            if (strength > 0) {
+                strengthText.textContent = strengthLabels[strength - 1] + ' password';
+            } else {
+                strengthText.textContent = 'Password strength';
+            }
+        });
+
+        // Email validation
+        emailInput.addEventListener('blur', () => {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailValidation = document.getElementById('email-validation');
+            
+            if (!emailRegex.test(emailInput.value) && emailInput.value) {
+                emailValidation.classList.remove('hidden');
+                emailInput.classList.add('input-error');
+            } else {
+                emailValidation.classList.add('hidden');
+                emailInput.classList.remove('input-error');
+            }
+        });
+
+        // Password match validation
+        confirmPasswordInput.addEventListener('blur', () => {
+            const passwordMatch = document.getElementById('password-match');
+            
+            if (passwordInput.value !== confirmPasswordInput.value && confirmPasswordInput.value) {
+                passwordMatch.classList.remove('hidden');
+                confirmPasswordInput.classList.add('input-error');
+            } else {
+                passwordMatch.classList.add('hidden');
+                confirmPasswordInput.classList.remove('input-error');
+            }
+        });
+
+        // Wallet connection simulation
+        let connectedWallet = null;
+
+        document.getElementById('connect-metamask').addEventListener('click', () => {
+            simulateWalletConnection('MetaMask', '0x742d35Cc6634C0532925a3b8D');
+        });
+
+        document.getElementById('connect-phantom').addEventListener('click', () => {
+            simulateWalletConnection('Phantom', '9WzDXwBbmkg8ZTbNMqUxvQRAyrZzDsGYdLVL9zYtAWWM');
+        });
+
+        document.getElementById('connect-solflare').addEventListener('click', () => {
+            simulateWalletConnection('Solflare', 'HN7cABqLq46Es1jh92dQQisAq662SmxELLLsHHe4YWrH');
+        });
+
+        function simulateWalletConnection(walletName, address) {
+            connectedWallet = { name: walletName, address };
+            const walletStatus = document.getElementById('wallet-status');
+            const walletAddress = document.getElementById('wallet-address');
+            
+            walletStatus.classList.remove('hidden');
+            walletAddress.textContent = `${walletName} Connected: ${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
+            
+            validateForm();
+        }
+
+        // Form validation
+        function validateForm() {
+            const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value);
+            const passwordValid = passwordInput.value.length >= 8;
+            const passwordsMatch = passwordInput.value === confirmPasswordInput.value;
+            const termsAccepted = termsCheckbox.checked;
+            const riskAccepted = riskCheckbox.checked;
+
+            const isValid = emailValid && passwordValid && passwordsMatch && termsAccepted && riskAccepted;
+            registerBtn.disabled = !isValid;
+        }
+
+        // Add event listeners for form validation
+        [emailInput, passwordInput, confirmPasswordInput, termsCheckbox, riskCheckbox].forEach(input => {
+            input.addEventListener('input', validateForm);
+            input.addEventListener('change', validateForm);
+        });
+
+        // Form submission
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Simulate registration process
+            registerBtn.textContent = 'Creating Account...';
+            registerBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Account created successfully! Please check your email for verification.');
+                window.location.href = 'main_dashboard.html';
+            }, 2000);
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yield Farming - Solana DeFi Hub</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fsolanadef3580back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background min-h-screen">
+    <!-- Navigation Header -->
+    <nav class="bg-surface border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <img src="img/logo.png" alt="logo" width="5%" height="5%">
+                    <span class="text-xl font-semibold text-primary">ZERO</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="main_dashboard.html" class="text-secondary-600 hover:text-primary transition-colors">Dashboard</a>
+                    <a href="dex_trading.html" class="text-secondary-600 hover:text-primary transition-colors">Trading</a>
+                    <a href="lending_protocol.html" class="text-secondary-600 hover:text-primary transition-colors">Lending</a>
+                    <a href="yield_farming.html" class="text-primary font-medium">Yield Farming</a>
+                    <a href="portfolio_analytics.html" class="text-secondary-600 hover:text-primary transition-colors">Portfolio</a>
+                </div>
+
+                <!-- User Profile -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2">
+                        <div class="w-2 h-2 bg-success rounded-full"></div>
+                        <span class="text-sm text-secondary-600 data-mono">9WzD...AWWM</span>
+                    </div>
+                    <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
+                        <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-secondary-600 hover:text-primary">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-t border-border">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="main_dashboard.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Dashboard</a>
+                <a href="dex_trading.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Trading</a>
+                <a href="lending_protocol.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Lending</a>
+                <a href="yield_farming.html" class="block px-3 py-2 text-primary font-medium">Yield Farming</a>
+                <a href="portfolio_analytics.html" class="block px-3 py-2 text-secondary-600 hover:text-primary">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header Section -->
+        <div class="mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-semibold text-text-primary mb-2">Yield Farming</h1>
+                    <p class="text-text-secondary">Discover and manage liquidity mining opportunities across multiple protocols</p>
+                </div>
+                
+                <!-- Quick Stats -->
+                <div class="flex flex-wrap gap-4">
+                    <div class="bg-surface rounded-lg border border-border p-4 min-w-[120px]">
+                        <div class="text-sm text-text-secondary">Total Staked</div>
+                        <div class="text-xl font-semibold text-text-primary data-mono">$24,567</div>
+                    </div>
+                    <div class="bg-surface rounded-lg border border-border p-4 min-w-[120px]">
+                        <div class="text-sm text-text-secondary">Pending Rewards</div>
+                        <div class="text-xl font-semibold text-accent data-mono">$1,234</div>
+                    </div>
+                    <div class="bg-surface rounded-lg border border-border p-4 min-w-[120px]">
+                        <div class="text-sm text-text-secondary">Avg APY</div>
+                        <div class="text-xl font-semibold text-primary data-mono">127.5%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter and Search Section -->
+        <div class="bg-surface rounded-xl border border-border p-6 mb-8">
+            <div class="flex flex-col lg:flex-row gap-4">
+                <!-- Search -->
+                <div class="flex-1">
+                    <div class="relative">
+                        <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-secondary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <input type="text" placeholder="Search pools by token pair..." class="input-field pl-10" id="pool-search" />
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-3">
+                    <select class="input-field min-w-[140px]" id="protocol-filter">
+                        <option value>All Protocols</option>
+                        <option value="raydium">Raydium</option>
+                        <option value="orca">Orca</option>
+                        <option value="saber">Saber</option>
+                        <option value="marinade">Marinade</option>
+                    </select>
+                    
+                    <select class="input-field min-w-[120px]" id="apy-filter">
+                        <option value>All APY</option>
+                        <option value="high">100%+</option>
+                        <option value="medium">50-100%</option>
+                        <option value="low">0-50%</option>
+                    </select>
+                    
+                    <button class="btn-secondary flex items-center gap-2" id="reset-filters">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
+            <!-- Main Pools Section -->
+            <div class="xl:col-span-3">
+                <!-- Available Pools -->
+                <div class="bg-surface rounded-xl border border-border mb-8">
+                    <div class="p-6 border-b border-border">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-xl font-semibold text-text-primary">Available Pools</h2>
+                            <button class="btn-primary" id="create-pool-btn">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Create Pool
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Table View -->
+                    <div class="hidden lg:block overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-secondary-50">
+                                <tr>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">Pool</th>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">Protocol</th>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">APY</th>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">TVL</th>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">Rewards</th>
+                                    <th class="text-left p-4 text-sm font-medium text-text-secondary">Multiplier</th>
+                                    <th class="text-right p-4 text-sm font-medium text-text-secondary">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border">
+                                <!-- Pool Row 1 -->
+                                <tr class="hover:bg-secondary-50 transition-colors">
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex -space-x-2">
+                                                <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="SOL" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="USDC" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-primary">SOL-USDC</div>
+                                                <div class="text-sm text-text-secondary">Liquidity Pool</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=32&auto=format&fit=crop" alt="Raydium" class="w-6 h-6 rounded" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <span class="text-text-primary font-medium">Raydium</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="text-accent font-semibold data-mono">142.5%</div>
+                                        <div class="text-xs text-text-secondary">Base: 12.5%</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-text-primary data-mono">$45.2M</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-1">
+                                            <span class="text-text-primary font-medium">RAY</span>
+                                            <span class="text-text-secondary">+</span>
+                                            <span class="text-text-primary font-medium">SOL</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="status-success">2.5x</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="btn-primary text-sm px-3 py-1" onclick="openStakeModal('SOL-USDC')">Stake</button>
+                                            <button class="btn-secondary text-sm px-3 py-1">Details</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Pool Row 2 -->
+                                <tr class="hover:bg-secondary-50 transition-colors">
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex -space-x-2">
+                                                <img src="https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="USDT" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="USDC" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-primary">USDT-USDC</div>
+                                                <div class="text-sm text-text-secondary">Stable Pool</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=32&auto=format&fit=crop" alt="Saber" class="w-6 h-6 rounded" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <span class="text-text-primary font-medium">Saber</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="text-accent font-semibold data-mono">89.3%</div>
+                                        <div class="text-xs text-text-secondary">Base: 4.3%</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-text-primary data-mono">$128.7M</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-1">
+                                            <span class="text-text-primary font-medium">SBR</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="status-warning">1.8x</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="btn-primary text-sm px-3 py-1" onclick="openStakeModal('USDT-USDC')">Stake</button>
+                                            <button class="btn-secondary text-sm px-3 py-1">Details</button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- Pool Row 3 -->
+                                <tr class="hover:bg-secondary-50 transition-colors">
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-3">
+                                            <div class="flex -space-x-2">
+                                                <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="SOL" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                                <img src="https://images.pixabay.com/photo/2018/05/08/21/29/bitcoin-3384785_960_720.jpg?auto=compress&cs=tinysrgb&w=40&h=40&fit=crop" alt="mSOL" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            </div>
+                                            <div>
+                                                <div class="font-medium text-text-primary">SOL-mSOL</div>
+                                                <div class="text-sm text-text-secondary">Liquid Staking</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-2">
+                                            <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?q=80&w=32&auto=format&fit=crop" alt="Marinade" class="w-6 h-6 rounded" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                            <span class="text-text-primary font-medium">Marinade</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="text-accent font-semibold data-mono">67.8%</div>
+                                        <div class="text-xs text-text-secondary">Base: 7.8%</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-text-primary data-mono">$23.1M</div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center space-x-1">
+                                            <span class="text-text-primary font-medium">MNDE</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <span class="status-success">3.2x</span>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="flex items-center justify-end space-x-2">
+                                            <button class="btn-primary text-sm px-3 py-1" onclick="openStakeModal('SOL-mSOL')">Stake</button>
+                                            <button class="btn-secondary text-sm px-3 py-1">Details</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Mobile Card View -->
+                    <div class="lg:hidden p-4 space-y-4">
+                        <!-- Pool Card 1 -->
+                        <div class="border border-border rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="flex -space-x-2">
+                                        <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="SOL" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="USDC" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-text-primary">SOL-USDC</div>
+                                        <div class="text-sm text-text-secondary">Raydium</div>
+                                    </div>
+                                </div>
+                                <span class="status-success">2.5x</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <div class="text-sm text-text-secondary">APY</div>
+                                    <div class="text-accent font-semibold data-mono">142.5%</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-text-secondary">TVL</div>
+                                    <div class="font-medium text-text-primary data-mono">$45.2M</div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="btn-primary flex-1 text-sm py-2" onclick="openStakeModal('SOL-USDC')">Stake</button>
+                                <button class="btn-secondary text-sm px-4 py-2">Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Pool Card 2 -->
+                        <div class="border border-border rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="flex -space-x-2">
+                                        <img src="https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="USDT" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="USDC" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-text-primary">USDT-USDC</div>
+                                        <div class="text-sm text-text-secondary">Saber</div>
+                                    </div>
+                                </div>
+                                <span class="status-warning">1.8x</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <div class="text-sm text-text-secondary">APY</div>
+                                    <div class="text-accent font-semibold data-mono">89.3%</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-text-secondary">TVL</div>
+                                    <div class="font-medium text-text-primary data-mono">$128.7M</div>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="btn-primary flex-1 text-sm py-2" onclick="openStakeModal('USDT-USDC')">Stake</button>
+                                <button class="btn-secondary text-sm px-4 py-2">Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Yield Optimization Section -->
+                <div class="bg-surface rounded-xl border border-border">
+                    <div class="p-6 border-b border-border">
+                        <h2 class="text-xl font-semibold text-text-primary">Yield Optimization</h2>
+                        <p class="text-text-secondary mt-1">AI-powered strategies to maximize your farming returns</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Strategy Card 1 -->
+                            <div class="border border-border rounded-lg p-4 hover:border-primary transition-colors">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-medium text-text-primary">Conservative Stable</h3>
+                                    <span class="status-success">Recommended</span>
+                                </div>
+                                <p class="text-sm text-text-secondary mb-4">Focus on stable pairs with consistent yields and low impermanent loss risk.</p>
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <div class="text-sm text-text-secondary">Expected APY</div>
+                                        <div class="font-semibold text-accent data-mono">45-65%</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-text-secondary">Risk Level</div>
+                                        <div class="font-semibold text-success">Low</div>
+                                    </div>
+                                </div>
+                                <button class="btn-primary w-full text-sm">Apply Strategy</button>
+                            </div>
+
+                            <!-- Strategy Card 2 -->
+                            <div class="border border-border rounded-lg p-4 hover:border-primary transition-colors">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h3 class="font-medium text-text-primary">Aggressive Growth</h3>
+                                    <span class="status-warning">High Risk</span>
+                                </div>
+                                <p class="text-sm text-text-secondary mb-4">Target high-yield pools with dynamic rebalancing for maximum returns.</p>
+                                <div class="grid grid-cols-2 gap-4 mb-4">
+                                    <div>
+                                        <div class="text-sm text-text-secondary">Expected APY</div>
+                                        <div class="font-semibold text-accent data-mono">120-200%</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm text-text-secondary">Risk Level</div>
+                                        <div class="font-semibold text-warning">High</div>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary w-full text-sm">Apply Strategy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="xl:col-span-1 space-y-6">
+                <!-- Active Positions -->
+                <div class="bg-surface rounded-xl border border-border">
+                    <div class="p-4 border-b border-border">
+                        <h3 class="font-semibold text-text-primary">Active Positions</h3>
+                    </div>
+                    <div class="p-4 space-y-4">
+                        <!-- Position 1 -->
+                        <div class="border border-border rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex -space-x-1">
+                                        <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="SOL" class="w-6 h-6 rounded-full border border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="USDC" class="w-6 h-6 rounded-full border border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    </div>
+                                    <span class="text-sm font-medium text-text-primary">SOL-USDC</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">+12.4%</span>
+                            </div>
+                            <div class="text-sm text-text-secondary mb-2">Staked: <span class="text-text-primary font-medium data-mono">$8,450</span></div>
+                            <div class="text-sm text-text-secondary mb-3">Rewards: <span class="text-accent font-medium data-mono">$234.50</span></div>
+                            <div class="flex space-x-2">
+                                <button class="btn-secondary text-xs px-2 py-1 flex-1">Unstake</button>
+                                <button class="btn-accent text-xs px-2 py-1 flex-1">Claim</button>
+                            </div>
+                        </div>
+
+                        <!-- Position 2 -->
+                        <div class="border border-border rounded-lg p-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center space-x-2">
+                                    <div class="flex -space-x-1">
+                                        <img src="https://images.pexels.com/photos/844124/pexels-photo-844124.jpeg?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="USDT" class="w-6 h-6 rounded-full border border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=24&h=24&fit=crop" alt="USDC" class="w-6 h-6 rounded-full border border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                    </div>
+                                    <span class="text-sm font-medium text-text-primary">USDT-USDC</span>
+                                </div>
+                                <span class="text-xs text-accent font-medium">+8.7%</span>
+                            </div>
+                            <div class="text-sm text-text-secondary mb-2">Staked: <span class="text-text-primary font-medium data-mono">$16,117</span></div>
+                            <div class="text-sm text-text-secondary mb-3">Rewards: <span class="text-accent font-medium data-mono">$999.50</span></div>
+                            <div class="flex space-x-2">
+                                <button class="btn-secondary text-xs px-2 py-1 flex-1">Unstake</button>
+                                <button class="btn-accent text-xs px-2 py-1 flex-1">Claim</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rewards Tracking -->
+                <div class="bg-surface rounded-xl border border-border">
+                    <div class="p-4 border-b border-border">
+                        <h3 class="font-semibold text-text-primary">Rewards Summary</h3>
+                    </div>
+                    <div class="p-4 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-text-secondary">Total Claimable</span>
+                            <span class="font-semibold text-accent data-mono">$1,234.00</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-text-secondary">Daily Earnings</span>
+                            <span class="font-semibold text-text-primary data-mono">$89.45</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-text-secondary">This Week</span>
+                            <span class="font-semibold text-text-primary data-mono">$626.15</span>
+                        </div>
+                        <button class="btn-accent w-full">Claim All Rewards</button>
+                        
+                        <!-- Reward Tokens -->
+                        <div class="pt-4 border-t border-border">
+                            <h4 class="text-sm font-medium text-text-primary mb-3">Reward Tokens</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=20&auto=format&fit=crop" alt="RAY" class="w-5 h-5 rounded-full" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <span class="text-sm text-text-primary">RAY</span>
+                                    </div>
+                                    <span class="text-sm font-medium data-mono">45.67</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-2">
+                                        <img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?q=80&w=20&auto=format&fit=crop" alt="SBR" class="w-5 h-5 rounded-full" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                        <span class="text-sm text-text-primary">SBR</span>
+                                    </div>
+                                    <span class="text-sm font-medium data-mono">123.45</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Impermanent Loss Calculator -->
+                <div class="bg-surface rounded-xl border border-border">
+                    <div class="p-4 border-b border-border">
+                        <h3 class="font-semibold text-text-primary">IL Calculator</h3>
+                    </div>
+                    <div class="p-4">
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm text-text-secondary mb-1">Price Change %</label>
+                                <input type="number" class="input-field text-sm" placeholder="0" id="price-change" />
+                            </div>
+                            <div class="bg-secondary-50 rounded-lg p-3">
+                                <div class="text-sm text-text-secondary">Estimated IL</div>
+                                <div class="text-lg font-semibold text-error data-mono" id="il-result">-0.00%</div>
+                            </div>
+                            <button class="btn-secondary w-full text-sm">Calculate</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Stake Modal -->
+    <div id="stake-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-border">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-text-primary">Stake Tokens</h3>
+                    <button id="close-stake-modal" class="text-secondary-400 hover:text-secondary-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6">
+                <div class="mb-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="flex -space-x-2">
+                            <img src="https://images.pexels.com/photos/730547/pexels-photo-730547.jpeg?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="Token 1" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <img src="https://images.pixabay.com/photo/2021/04/30/16/47/binance-coin-6219389_960_720.png?auto=compress&cs=tinysrgb&w=32&h=32&fit=crop" alt="Token 2" class="w-8 h-8 rounded-full border-2 border-white" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                        </div>
+                        <div>
+                            <div class="font-medium text-text-primary" id="modal-pool-name">SOL-USDC</div>
+                            <div class="text-sm text-text-secondary">Raydium Pool</div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div class="bg-secondary-50 rounded-lg p-3">
+                            <div class="text-sm text-text-secondary">APY</div>
+                            <div class="text-lg font-semibold text-accent data-mono">142.5%</div>
+                        </div>
+                        <div class="bg-secondary-50 rounded-lg p-3">
+                            <div class="text-sm text-text-secondary">Multiplier</div>
+                            <div class="text-lg font-semibold text-primary data-mono">2.5x</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-text-primary mb-2">Amount to Stake</label>
+                        <div class="relative">
+                            <input type="number" class="input-field pr-16" placeholder="0.00" id="stake-amount" />
+                            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-primary text-sm font-medium">MAX</button>
+                        </div>
+                        <div class="flex justify-between text-sm text-text-secondary mt-1">
+                            <span>Available: 1,234.56 LP</span>
+                            <span>≈ $5,678.90</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-secondary-50 rounded-lg p-4">
+                        <h4 class="font-medium text-text-primary mb-3">Staking Summary</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Daily Rewards</span>
+                                <span class="text-text-primary font-medium">~$12.34</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Monthly Rewards</span>
+                                <span class="text-text-primary font-medium">~$370.20</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-text-secondary">Reward Tokens</span>
+                                <span class="text-text-primary font-medium">RAY + SOL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-3">
+                        <button id="cancel-stake" class="btn-secondary flex-1">Cancel</button>
+                        <button id="confirm-stake" class="btn-primary flex-1">Stake Tokens</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <svg class="w-8 h-8 text-primary mr-3" viewBox="0 0 32 32" fill="currentColor">
+                            <path d="M16 2L3 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-13-5z"/>
+                            <circle cx="16" cy="12" r="3"/>
+                            <path d="M16 17c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                        <span class="text-xl font-semibold">ZERO</span>
+                    </div>
+                    <p class="text-secondary-300 mb-4">
+                        The most comprehensive DeFi platform on Solana, providing advanced trading tools, yield farming, and portfolio analytics.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Platform</h3>
+                    <ul class="space-y-2">
+                        <li><a href="main_dashboard.html" class="text-secondary-300 hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="dex_trading.html" class="text-secondary-300 hover:text-white transition-colors">Trading</a></li>
+                        <li><a href="lending_protocol.html" class="text-secondary-300 hover:text-white transition-colors">Lending</a></li>
+                        <li><a href="yield_farming.html" class="text-secondary-300 hover:text-white transition-colors">Yield Farming</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="text-lg font-medium mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">API Reference</a></li>
+                        <li><a href="javascript:void(0)" class="text-secondary-300 hover:text-white transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-secondary-700 mt-8 pt-8 text-center">
+                <p class="text-secondary-400">© 2025 ZERO. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Modal functionality
+        const stakeModal = document.getElementById('stake-modal');
+        const closeStakeModal = document.getElementById('close-stake-modal');
+        const cancelStake = document.getElementById('cancel-stake');
+
+        function openStakeModal(poolName) {
+            document.getElementById('modal-pool-name').textContent = poolName;
+            stakeModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            stakeModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeStakeModal.addEventListener('click', closeModal);
+        cancelStake.addEventListener('click', closeModal);
+
+        // Close modal on backdrop click
+        stakeModal.addEventListener('click', (e) => {
+            if (e.target === stakeModal) {
+                closeModal();
+            }
+        });
+
+        // Stake confirmation
+        document.getElementById('confirm-stake').addEventListener('click', () => {
+            const amount = document.getElementById('stake-amount').value;
+            if (amount && parseFloat(amount) > 0) {
+                alert(`Successfully staked ${amount} LP tokens!`);
+                closeModal();
+                // Simulate adding to active positions
+                updateActivePositions();
+            } else {
+                alert('Please enter a valid amount to stake.');
+            }
+        });
+
+        // Filter functionality
+        document.getElementById('reset-filters').addEventListener('click', () => {
+            document.getElementById('pool-search').value = '';
+            document.getElementById('protocol-filter').value = '';
+            document.getElementById('apy-filter').value = '';
+        });
+
+        // Impermanent Loss Calculator
+        document.getElementById('price-change').addEventListener('input', (e) => {
+            const priceChange = parseFloat(e.target.value) || 0;
+            const il = calculateIL(priceChange);
+            document.getElementById('il-result').textContent = `${il.toFixed(2)}%`;
+        });
+
+        function calculateIL(priceChange) {
+            // Simplified IL calculation
+            const ratio = 1 + (priceChange / 100);
+            const il = (2 * Math.sqrt(ratio) / (1 + ratio) - 1) * 100;
+            return il;
+        }
+
+        // Simulate real-time updates
+        function updateActivePositions() {
+            // This would typically fetch real data
+            console.log('Updating active positions...');
+        }
+
+        // Auto-refresh data every 30 seconds
+        setInterval(() => {
+            updateActivePositions();
+        }, 30000);
+
+        // Claim rewards functionality
+        document.querySelector('.btn-accent').addEventListener('click', () => {
+            alert('All rewards claimed successfully!');
+        });
+
+        // Strategy application
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            if (btn.textContent.includes('Apply Strategy')) {
+                btn.addEventListener('click', () => {
+                    alert('Strategy applied successfully! Your positions will be automatically rebalanced.');
+                });
+            }
+        });
+
+        // Pool creation
+        document.getElementById('create-pool-btn').addEventListener('click', () => {
+            alert('Pool creation feature coming soon!');
+        });
+
+        // Notifications
+        document.getElementById('notifications-btn').addEventListener('click', () => {
+            alert('You have 3 new notifications:\n• SOL-USDC rewards ready to claim\n• New high-yield pool available\n• Strategy rebalancing completed');
+        });
+    </script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>
